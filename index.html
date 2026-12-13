@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day Log</title>
+<meta name="theme-color" content="#1f6f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Day Log">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Day Log</h1>
+  <nav>
+    <button data-tab="log" class="tab active">Log</button>
+    <button data-tab="trends" class="tab">Trends</button>
+    <button data-tab="calendar" class="tab">Calendar</button>
+    <button data-tab="history" class="tab">History</button>
+    <button data-tab="settings" class="tab">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-log">
+    <p id="today" class="today"></p>
+    <label class="field">
+      <span class="label">When</span>
+      <input type="datetime-local" id="when">
+    </label>
+    <div id="form"></div>
+    <button id="save" class="primary">Save entry</button>
+    <button id="cancel-edit" class="secondary" hidden>Cancel edit</button>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="tab-trends" hidden>
+    <div id="range" class="scale"></div>
+    <p id="trends-status" class="status" role="status"></p>
+    <div id="trends"></div>
+  </section>
+
+  <section id="tab-calendar" hidden>
+    <p id="calendar-status" class="status" role="status"></p>
+    <div id="calendar"></div>
+  </section>
+
+  <section id="tab-history" hidden>
+    <button id="refresh" class="secondary">Refresh</button>
+    <p id="history-status" class="status" role="status"></p>
+    <div id="history"></div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <label class="field">
+      <span class="label">Apps Script web app URL</span>
+      <input type="url" id="cfg-url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+    <label class="field">
+      <span class="label">Token</span>
+      <input type="password" id="cfg-token" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+    <button id="cfg-save" class="primary">Save and test connection</button>
+    <p id="cfg-status" class="status" role="status"></p>
+    <p class="hint">The URL and token are stored only on this device. They are not part of the published site.</p>
+    <p class="hint" id="queue-info"></p>
+    <button id="queue-retry" class="secondary">Retry pending changes</button>
+    <p class="hint">A copy of your entries is kept on this device so Trends and Calendar open instantly and work offline.</p>
+    <button id="clear-copy" class="secondary">Remove the copy from this device</button>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script src="trends.js"></script>
+<script src="calendar.js"></script>
+</body>
+</html>
